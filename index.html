@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IFIX IT | Phone repair in Midtown and Bayside, Miami</title>
+<meta name="description" content="Phone repair in Miami, in Midtown and at Bayside Marketplace. Tap what's broken and text for a price. Call (786) 368-5019.">
+<!-- SAMPLE: before going live for a paying client, delete the next line and the <small> note in the footer. Change the og:image address when the site moves to its own .com. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e3101d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IFIX IT, phone repair in Miami">
+<meta property="og:description" content="Tap what's broken and text for a price. Midtown and Bayside. (786) 368-5019.">
+<meta property="og:image" content="https://ifixitmiami.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A phone with a cracked screen in front of a wall of colorful phone cases">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--red:#e3101d;--deep:#ad0914;--yel:#ffd21f;--post:clamp(5.5rem,8.5vw,8.5rem);--pad:clamp(1.25rem,4.5vw,4.5rem);--gap:clamp(4rem,9vw,7.5rem)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.125rem/1.5 Archivo,Arial,sans-serif;color:#000;background:#fff;overflow-x:clip}
+h1,h2,h3,.sign{font-weight:900;font-stretch:125%;line-height:1;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.3rem,4.7vw,5.2rem)}h2{font-size:clamp(1.9rem,3.9vw,3.9rem)}h3{font-size:clamp(1.35rem,2vw,1.9rem)}
+a{color:inherit}img,video{display:block;max-width:100%}button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible{outline:4px solid #000;outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:9;background:#fff;padding:.75rem 1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:.4rem 1.5rem;font-weight:800;line-height:1.15;text-align:center;text-decoration:none;background:#000;color:#fff;border:3px solid #000;border-radius:4px}
+.btn:hover{background:#333;border-color:#333}.btn.hot{background:var(--yel);color:#000;border-color:var(--yel)}.btn.hot:hover{background:#fff;border-color:#fff}.btn.alt{background:#fff;color:#000;border-color:#fff}.btn.alt:hover{background:#ffe3e4;border-color:#ffe3e4}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+
+/* the kiosk: a white post with stacked letters, next to the red sign */
+.hero{display:grid;grid-template:"post top top" auto "post pitch film" 1fr/var(--post) minmax(0,1fr) minmax(0,1.02fr);min-height:min(100svh,62rem);background:var(--red);color:#fff}
+.post{grid-area:post;background:#fff;color:#000;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:1rem 0;text-decoration:none;border-right:clamp(6px,.9vw,14px) solid #000}
+.post b{display:block;font-weight:900;font-stretch:125%;font-size:min(5.7svh,3.5rem);line-height:.98;text-align:center}
+.post i{display:block;height:min(2.2svh,1.3rem)}
+.top{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem var(--pad)}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-size:2.3rem;white-space:nowrap}.logo img{width:58px;height:58px}
+.tools{display:flex;gap:.5rem}
+.tool{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;font-weight:700;font-size:1rem;background:var(--deep);color:#fff;border:0;border-radius:4px;cursor:pointer}.tool:hover{background:#000}
+.hero :focus-visible{outline-color:#fff}.hero .post:focus-visible{outline-color:#000;outline-offset:-6px}
+.pitch{grid-area:pitch;align-self:center;padding:2rem var(--pad) 4rem}
+.pitch p{font-size:clamp(1.15rem,1.5vw,1.45rem);line-height:1.4;max-width:32ch;margin:1.5rem 0 1.9rem}
+.now{margin-top:1.3rem;font-weight:700;min-height:1.5em}
+.film{grid-area:film;position:relative;overflow:hidden;background:var(--deep)}
+.film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#pause{position:absolute;right:1rem;bottom:1rem;width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.72);cursor:pointer}#pause:hover{background:#000}
+#pause::before{content:"";position:absolute;inset:14px 15px;border:solid #fff;border-width:0 5px}#pause.off::before{inset:13px 13px 13px 17px;border:0;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.film video{opacity:0;transition:opacity .4s}.film video.on{opacity:1}
+
+.fix{--c:#ff6a9a;background:var(--c);transition:background .35s;display:grid;grid-template:"shot head" auto "shot form" 1fr/minmax(0,1fr) minmax(0,1.1fr);column-gap:clamp(2rem,5vw,5.5rem)}
+.fix h2{grid-area:head;padding:var(--gap) var(--pad) 0 0}
+.fix .form{grid-area:form;padding:2.2rem var(--pad) var(--gap) 0}
+.fix[data-p=back]{--c:#55d492}.fix[data-p=charge]{--c:#3c97e2}.fix[data-p=camera]{--c:#fb7e1b}.fix[data-p=other]{--c:#b078e0}
+.shot{grid-area:shot;position:relative;overflow:hidden;min-height:36rem}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .3s,transform .45s cubic-bezier(.2,.9,.3,1)}.shot img.on{opacity:1;transform:none}
+fieldset{border:0;min-width:0}legend{font-weight:800;font-size:1.25rem;margin-bottom:.7rem}fieldset+fieldset{margin-top:1.8rem}
+.opts{display:flex;flex-wrap:wrap;gap:.6rem}
+.opts label{position:relative;display:flex;align-items:center;min-height:54px;padding:.3rem 1.3rem;font-weight:700;background:#fff;border-radius:4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.opts label[hidden]{display:none}
+.opts input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+@media(hover:hover){.opts label:hover{background:var(--yel)}}.opts label:has(:checked){background:#000;color:#fff}
+.opts label:has(:focus-visible){outline:4px solid #000;outline-offset:3px}
+.send{margin-top:2.2rem;padding-top:1.8rem;border-top:3px solid #000}
+.msg{background:#fff;border-radius:22px 22px 5px 22px;padding:.9rem 1.2rem;max-width:36ch;margin-bottom:1.2rem}
+.send .or{display:inline-flex;align-items:center;min-height:44px;margin-left:1.2rem;font-weight:700;text-underline-offset:4px}.send small{display:block;font-size:1rem;line-height:1.4;margin-top:.9rem;max-width:44ch}.send small.ok{font-size:1.2rem;font-weight:800}
+
+.cases{position:relative;background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);align-items:stretch}
+.cases img{order:1;width:100%;height:100%;min-height:22rem;object-fit:cover}.cases div{padding:clamp(2.2rem,5vw,5rem) var(--pad);align-self:center}.cases p{margin-top:1.1rem;max-width:32ch}
+
+.rev{padding:var(--gap) max(var(--pad),calc(50vw - 43.5rem))}
+.rev .big{margin:0 0 clamp(2.5rem,5vw,4.5rem)}.rev .big blockquote{font-weight:900;font-stretch:125%;font-size:clamp(2.2rem,6.6vw,6.6rem);line-height:.98;letter-spacing:-.03em;color:var(--red);text-wrap:balance}
+.rev .two{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem clamp(2rem,6vw,6rem)}.rev .two blockquote{font-size:clamp(1.25rem,1.9vw,1.7rem);line-height:1.3;font-weight:600}
+.tr{margin-top:.7rem;font-size:1.15rem;max-width:44ch}.tr:empty{display:none}
+.rev figcaption{margin-top:.8rem}.rate{margin-top:2.6rem;font-weight:700}
+.rate a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+
+.spots{padding:var(--gap) var(--pad)}.spots>*{max-width:87rem;margin-inline:auto}
+.spots h2{color:var(--red)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,6vw,6rem);margin-top:clamp(2rem,4vw,3.5rem)}
+.spot h3{font-size:clamp(1.7rem,3vw,2.8rem)}.spot address{font-style:normal;margin:.9rem 0 .3rem}.spot address a{display:inline-block;padding:.35rem 0;text-underline-offset:4px}
+.state{font-weight:700;min-height:1.5em}
+dl{margin:1.3rem 0 1.7rem;font-variant-numeric:tabular-nums}dl div{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-top:2px solid #000}dd{white-space:nowrap}
+.hol{margin-top:2.5rem}
+
+footer{padding:2.2rem var(--pad) 2.6rem;display:flex;flex-wrap:wrap;gap:1rem 2.5rem;align-items:center;justify-content:space-between;background:var(--red);color:#fff}
+footer>a:not(.logo),footer small a{display:inline-flex;align-items:center;min-height:44px}footer small{flex-basis:100%;font-size:1rem}
+footer :focus-visible{outline-color:#fff}
+.bar{display:none}
+
+@media(max-width:760px){
+ :root{--post:4.4rem}
+ .hero{grid-template:"top top" auto "pitch pitch" auto "post film" minmax(13.5rem,1fr)/var(--post) minmax(0,1fr);min-height:100svh;padding-bottom:60px}
+ .top{padding-block:.7rem}.logo{font-size:1.95rem;gap:.55rem}.logo img{width:48px;height:48px}.tools{gap:.35rem}.tool{padding:0 .75rem}
+ .pitch{padding:.5rem var(--pad) 1.2rem}.pitch p{margin:.75rem 0 1rem}.pitch .call{display:none}.pitch .btn{width:100%}.now{margin-top:.7rem;font-size:1rem}h1{font-size:clamp(2rem,9.6vw,3rem)}
+ .post{padding:.5rem 0;border-right-width:7px}.post b{font-size:clamp(1.05rem,2.9svh,1.7rem);line-height:1}.post i{height:.45rem}.post .n{display:none}
+ .film img,.film video{object-position:50% 45%}
+ .fix{grid-template:"head" "shot" "form"/minmax(0,1fr)}.fix h2{padding:3rem var(--pad) 1.6rem}.fix .form{padding:2rem var(--pad) 3.5rem}.shot{min-height:0;aspect-ratio:1/.92}.opts{gap:.5rem}.opts label{padding:.3rem 1.05rem}.send .btn{width:100%}.send .or{display:none}
+ .cases,.rev .two,.pair{grid-template-columns:1fr}.cases img{order:0;min-height:0;aspect-ratio:4/3}
+ .bar{position:fixed;z-index:5;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;background:#000;color:#fff;padding-bottom:env(safe-area-inset-bottom)}
+ .bar a{display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.2;min-height:60px;font-weight:800;text-decoration:none}.bar small{font-size:.9rem;font-weight:600}.bar a+a{background:var(--yel);color:#000}
+ .bar :focus-visible{outline-color:#fff;outline-offset:-6px}.bar a+a:focus-visible{outline-color:#000}
+ footer{padding-bottom:calc(60px + 2.4rem)}
+}
+@media(max-width:760px) and (max-height:720px){.post{padding:.2rem 0}.post b{font-size:.92rem;line-height:.95}.post i{height:.2rem}.pitch p{font-size:1.05rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-es="Ir al contenido">Skip to content</a>
+<header class="hero">
+  <a class="post" id="post" href="tel:+17863685019" aria-label="We fix phones. Call (786) 368-5019"></a>
+  <div class="top">
+    <a class="logo sign" href="#main"><img src="favicon.svg" width="58" height="58" alt=""><span>I FIX IT</span></a>
+    <div class="tools">
+      <button class="tool" id="lang" type="button" lang="es">Español</button>
+    </div>
+  </div>
+  <div class="pitch">
+    <h1 data-es="Tráiganos el teléfono roto.">Bring us the broken one.</h1>
+    <p data-es="Pantallas, vidrio de atrás, puertos de carga y iPads. Estamos en Midtown y en Bayside.">Screens, back glass, charging ports and iPads. Find us in Midtown and at Bayside.</p>
+    <div class="btns">
+      <a class="btn hot" href="#fix" data-es="Pregunte el precio">Get a price</a>
+      <a class="btn alt call" href="tel:+17863685019" data-es="Llame al (786) 368-5019">Call (786) 368-5019</a>
+    </div>
+    <div class="now" id="now"></div>
+  </div>
+  <div class="film">
+    <img src="img/hero.webp" width="900" height="1000" alt="3D illustration of a phone with a cracked screen at a repair counter" fetchpriority="high">
+    <video id="film" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+    <button id="pause" type="button" aria-label="Pause the video" hidden></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="fix" id="fix" data-p="screen" aria-labelledby="f">
+  <h2 id="f" data-es="¿Qué se le rompió?">What broke?</h2>
+  <div class="shot" id="shot" aria-hidden="true"><img data-k="screen" src="img/fix-screen.webp" width="900" height="1000" alt="" loading="lazy" class="on"><img data-k="back" src="img/fix-back.webp" width="900" height="1000" alt="" loading="lazy"><img data-k="charge" src="img/fix-charge.webp" width="900" height="1000" alt="" loading="lazy"><img data-k="camera" src="img/fix-camera.webp" width="900" height="1000" alt="" loading="lazy"><img data-k="other" src="img/fix-other.webp" width="900" height="1000" alt="" loading="lazy"></div>
+  <div class="form">
+    <fieldset id="part"><legend data-es="El problema">The problem</legend><div class="opts">
+      <label><input type="radio" name="p" value="screen" checked><span data-es="Pantalla rota">Cracked screen</span></label>
+      <label><input type="radio" name="p" value="back"><span data-es="Vidrio de atrás roto">Broken back glass</span></label>
+      <label><input type="radio" name="p" value="charge"><span data-es="No carga">Won't charge</span></label>
+      <label><input type="radio" name="p" value="camera"><span data-es="La cámara falla">Camera problem</span></label>
+      <label><input type="radio" name="p" value="other"><span data-es="Otra cosa">Something else</span></label>
+    </div></fieldset>
+    <fieldset id="kind"><legend data-es="Su equipo">Your device</legend><div class="opts">
+      <label><input type="radio" name="d" value="iPhone" checked><span>iPhone</span></label>
+      <label><input type="radio" name="d" value="Samsung"><span>Samsung</span></label>
+      <label><input type="radio" name="d" value="iPad"><span>iPad</span></label>
+      <label><input type="radio" name="d" value="phone"><span data-es="Otro teléfono">Another phone</span></label>
+    </div></fieldset>
+    <div class="send">
+      <p class="msg" id="msg" aria-live="polite"></p>
+      <a class="btn" id="sms" href="sms:+17863685019" data-es="Pregunte el precio por mensaje">Text us for a price</a><a class="or" href="tel:+17863685019" data-es="O llame al (786) 368-5019">Or call (786) 368-5019</a>
+      <small id="hint" aria-live="polite" data-es="Se abre su aplicación de mensajes con este texto ya escrito. Complete el final antes de enviarlo.">This opens your messages with the text already written. Fill in the end before you send it.</small>
+    </div>
+  </div>
+</section>
+
+<section class="rev" aria-label="Customer reviews">
+  <figure class="big"><blockquote lang="en">“Nick had it fixed in just 30 minutes!”</blockquote><p class="tr" data-es="Traducido del inglés: “¡Nick lo arregló en solo 30 minutos!”"></p><figcaption data-es="Camila Vega, sobre el vidrio de atrás de su teléfono. Reseña de Google, Bayside.">Camila Vega, about the back glass on their phone. Google review, Bayside.</figcaption></figure>
+  <div class="two">
+    <figure><blockquote lang="en">“Had a problem with my Samsung charging port and they fixed very fast !!”</blockquote><p class="tr" data-es="Traducido del inglés: “Tuve un problema con el puerto de carga de mi Samsung y lo arreglaron muy rápido.”"></p><figcaption data-es="Vitor Hundley, reseña de Google, Bayside">Vitor Hundley, Google review, Bayside</figcaption></figure>
+    <figure><blockquote lang="en">“they fixed my phone within minutes and they were very polite and professional”</blockquote><p class="tr" data-es="Traducido del inglés: “Arreglaron mi teléfono en minutos y fueron muy amables y profesionales.”"></p><figcaption data-es="Samy 29, reseña de Google, Bayside">Samy 29, Google review, Bayside</figcaption></figure>
+  </div>
+  <p class="rate"><span data-es="4.8 de 5 en Google, con 104 reseñas solo en Midtown.">Rated 4.8 out of 5 on Google, with 104 reviews in Midtown alone.</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=IFIX+IT+401+Biscayne+Blvd+Miami" target="_blank" rel="noopener" data-es="Lea las reseñas">Read the reviews</a></p>
+</section>
+
+<section class="cases" aria-labelledby="c">
+  <img src="img/cases.webp" width="1600" height="900" loading="lazy" alt="3D illustration of colorful phone cases hanging on a red wall">
+  <div><h2 id="c" data-es="Fundas y protectores también.">Cases and screen protectors, too.</h2>
+  <p data-es="Escoja una funda para el teléfono que le acabamos de arreglar. También tenemos protectores de privacidad para la pantalla.">Pick a case for the phone we just fixed. We have privacy screen protectors as well.</p></div>
+</section>
+
+<section class="spots" aria-labelledby="s">
+  <h2 id="s" data-es="Midtown y Bayside.">Midtown and Bayside.</h2>
+  <div class="pair">
+    <div class="spot"><h3>Midtown</h3>
+      <address><a href="https://www.google.com/maps/dir/?api=1&amp;destination=IFIX+IT+IPHONE+REPAIR+MIDTOWN%2C+66+NE+36th+St%2C+Miami%2C+FL+33137" target="_blank" rel="noopener">66 NE 36th St<br>Miami, FL 33137</a></address>
+      <p class="state" id="st0"></p>
+      <dl><div><dt data-es="Lunes a miércoles">Monday to Wednesday</dt><dd>10 AM – 9 PM</dd></div><div><dt data-es="Jueves y viernes">Thursday and Friday</dt><dd data-es="Llame antes">Call first</dd></div><div><dt data-es="Sábado">Saturday</dt><dd>10 AM – 10 PM</dd></div><div><dt data-es="Domingo">Sunday</dt><dd>10:30 AM – 9 PM</dd></div></dl>
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=IFIX+IT+IPHONE+REPAIR+MIDTOWN%2C+66+NE+36th+St%2C+Miami%2C+FL+33137" target="_blank" rel="noopener" data-es="Cómo llegar a Midtown">Directions to Midtown</a></div>
+    <div class="spot"><h3>Bayside Marketplace</h3>
+      <address><a href="https://www.google.com/maps/dir/?api=1&amp;destination=IFIX+IT%2C+401+Biscayne+Blvd%2C+Miami%2C+FL+33132" target="_blank" rel="noopener">401 Biscayne Blvd<br>Miami, FL 33132</a></address>
+      <p class="state" id="st1"></p>
+      <dl><div><dt data-es="Lunes a sábado">Monday to Saturday</dt><dd>10 AM – 9:30 PM</dd></div><div><dt data-es="Domingo">Sunday</dt><dd>10 AM – 9 PM</dd></div></dl>
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=IFIX+IT%2C+401+Biscayne+Blvd%2C+Miami%2C+FL+33132" target="_blank" rel="noopener" data-es="Cómo llegar a Bayside">Directions to Bayside</a></div>
+  </div>
+  <p class="hol" data-es="En días feriados el horario puede ser diferente. Llame antes.">Holiday hours may be different. Call first.</p>
+</section>
+</main>
+
+<footer>
+  <a class="logo sign" href="#"><img src="favicon.svg" width="58" height="58" alt=""><span>I FIX IT</span></a>
+  <a href="tel:+17863685019">(786) 368-5019</a>
+  <small><span data-es="Página de muestra hecha por Jason,">Sample website by Jason,</span> <a href="mailto:jason.0671545@gmail.com">jason.0671545@gmail.com</a><br><span data-es="Basada en las fichas públicas de Google del negocio. Las imágenes son ilustraciones 3D, no fotos de su trabajo.">Based on the business's public Google listings. Images are 3D illustrations, not photos of its work.</span></small>
+</footer>
+<nav class="bar" aria-label="Quick contact"><a href="tel:+17863685019"><span data-es="Llamar">Call</span><small>(786) 368-5019</small></a><a href="sms:+17863685019" data-es="Mandar mensaje">Text</a></nav>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)'),small=matchMedia('(max-width:760px)');
+let es=false,held=calm.matches;
+
+// the post: stacked letters, in English like the real kiosk
+$('#post').innerHTML=['WE','FIX','PHONES'].map(w=>[...w].map(c=>`<b>${c}</b>`).join('')).join('<i></i>');
+
+// open or closed right now, on Miami time. null = hours not known for that day. A third number = one Google listing says open later
+const H=[[[10.5,21],[10,21],[10,21],[10,21],null,null,[10,22]],[[10,21,21.5],[10,21.5,22],[10,21.5,22],[10,21.5,22],[10,21.5,22],[10,21.5,23],[10,21.5,23]]];
+/*hours*/const clock=h=>`${(h|0)%12||12}${h%1?':30':''} ${h<12?'AM':'PM'}`;
+const status=(d,h,hol,es)=>{const L=(en,sp)=>es?sp:en,diff=L('Hours may be different today. Call first.','Hoy el horario puede ser diferente. Llame antes.');if(hol)return[diff,diff,diff];
+  const k=H.map(w=>{const t=w[d];return!t?'unknown':h<t[0]?'before':h<t[1]?'open':h<(t[2]??0)?'maybe':'closed'}),[m,b]=k,mt=H[0][d],bt=H[1][d];
+  const line=(s,t)=>({unknown:()=>L("Call for today's hours.",'Llame para saber el horario de hoy.'),before:()=>L(`Opens today at ${clock(t[0])}`,`Abre hoy a las ${clock(t[0])}`),open:()=>L(`Open until ${clock(t[1])}`,`Abierto hasta las ${clock(t[1])}`),maybe:()=>L("Call to see if we're still open.",'Llame para ver si seguimos abiertos.'),closed:()=>L('Closed for today','Cerrado por hoy')})[s]();
+  const ask=L(' Call for Midtown.',' Para Midtown, llame.');
+  const top=m==='open'&&b==='open'?L('Open now in Midtown and at Bayside','Abierto ahora en Midtown y en Bayside')
+    :b==='open'?L('Open now at Bayside.','Abierto ahora en Bayside.')+(m==='unknown'?ask:m==='before'?L(` Midtown opens at ${clock(mt[0])}.`,` Midtown abre a las ${clock(mt[0])}.`):'')
+    :m==='open'?L('Open now in Midtown','Abierto ahora en Midtown')
+    :b==='before'?(m==='before'&&mt[0]===bt[0]?line(b,bt):L(`Bayside opens at ${clock(bt[0])}.`,`Bayside abre a las ${clock(bt[0])}.`)+(m==='unknown'?ask:L(` Midtown opens at ${clock(mt[0])}.`,` Midtown abre a las ${clock(mt[0])}.`)))
+    :b==='maybe'?line(b,bt):m==='unknown'?L("Call to see if we're open.",'Llame para ver si estamos abiertos.'):line('closed');
+  return[top,line(m,mt),line(b,bt)]};/*end*/
+const now=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const hol=['12-24','12-25','12-31','1-1','7-4'].includes(p.month+'-'+p.day)||p.month==='11'&&p.weekday==='Thu'&&p.day>21&&p.day<29;
+  const s=status(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),+p.hour+p.minute/60,hol,es);['#now','#st0','#st1'].forEach((q,i)=>$(q).textContent=s[i])};
+
+// what broke: the drawing changes and the text writes itself
+/*text*/const EN={screen:'has a cracked screen',back:'has broken back glass',charge:"won't charge",camera:'has a camera problem'},ES={screen:'tiene la pantalla rota',back:'tiene roto el vidrio de atrás',charge:'no carga',camera:'tiene un problema con la cámara'};
+const write=(d,p,es)=>{const any=d==='phone',n=es&&any?'teléfono':d;return p==='other'?(es?`Hola, necesito arreglar mi ${n}. El problema es: `:`Hi, I need my ${n} fixed. The problem is: `)
+  :es?`Hola, mi ${n} ${ES[p]}. ¿Cuánto costaría arreglarlo? ${any?'Marca y modelo':'Modelo'}: `:`Hi, my ${n} ${EN[p]}. How much would it be to fix it? ${any?'Make and model':'Model'}: `};/*end*/
+const words=()=>{const d=$('#kind :checked').value,bk=$('#part [value=back]');bk.closest('label').hidden=d==='iPad';if(d==='iPad'&&bk.checked)$('#part [value=screen]').checked=true;
+  const p=$('#part :checked').value,m=write(d,p,es);$('#fix').dataset.p=p;all('#shot img').forEach(i=>i.classList.toggle('on',i.dataset.k===p));
+  $('#msg').textContent=m+'_____';$('#sms').href='sms:+17863685019?&body='+encodeURIComponent(m).replace(/'/g,'%27');hint.className='';hint.textContent=hint.dataset[es?'es':'en']};
+$('#fix').addEventListener('change',words);
+
+// a computer has no texting app, so there the button copies the message and says which number to text
+const hint=$('#hint'),sms=$('#sms'),phone=/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
+if(!phone){hint.textContent='On a computer, this copies the message. Text it from your phone to (786) 368-5019.';hint.dataset.es='En una computadora, esto copia el mensaje. Mándelo desde su teléfono al (786) 368-5019.';$('.bar a+a').href='#fix';
+  sms.onclick=async e=>{e.preventDefault();let ok=true;try{await navigator.clipboard.writeText($('#msg').textContent.replace(/_+$/,''))}catch{ok=false}
+    hint.className='ok';hint.textContent=ok?(es?'Copiado. Mándelo por mensaje al (786) 368-5019 y complete el final.':'Copied. Text it to (786) 368-5019 and fill in the end.'):(es?'Mande este mensaje desde su teléfono al (786) 368-5019.':'Text this message from your phone to (786) 368-5019.')}}
+
+// English and Spanish
+const v=$('#film'),pb=$('#pause'),tx=all('[data-es]');tx.forEach(e=>e.dataset.en=e.textContent);
+const label=()=>{pb.classList.toggle('off',v.paused);pb.setAttribute('aria-label',v.paused?(es?'Reproducir el video':'Play the video'):(es?'Pausar el video':'Pause the video'))};
+$('#lang').onclick=()=>{es=!es;document.documentElement.lang=es?'es':'en';tx.forEach(t=>t.textContent=t.dataset[es?'es':'en']);const b=$('#lang');b.textContent=es?'English':'Español';b.lang=es?'en':'es';now();label();words();$('#post').setAttribute('aria-label',es?'Arreglamos teléfonos. Llame al (786) 368-5019':'We fix phones. Call (786) 368-5019')};
+now();words();setInterval(now,60000);
+if(location.hash==='#es')$('#lang').click();
+
+// hero film: the still paints first, then the film fades in over it (its first frame is the same picture)
+v.addEventListener('playing',()=>v.classList.add('on'));['play','pause'].forEach(e=>v.addEventListener(e,label));
+pb.onclick=()=>{held=!v.paused;held?v.pause():v.play()};
+addEventListener('load',()=>{v.src=`video/hero${small.matches?'-m':''}.mp4`;v.muted=true;pb.hidden=false;label();if(!held)v.play().catch(label)});
+new IntersectionObserver(([e])=>{if(v.src)e.isIntersecting&&!held?v.play().catch(()=>{}):v.pause()}).observe(v);
+calm.addEventListener('change',()=>{if(calm.matches){held=true;v.pause()}});
+})();
+</script>
+</body>
+</html>
